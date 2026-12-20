@@ -1,13 +1,15 @@
 ```mermaid
 erDiagram
-    INSTRUCTORS ||--o{ COURSES : "ведёт (1:N)"
-    STUDENTS ||--o| STUDENT_PROFILES : "имеет (1:1)"
-    STUDENTS ||--o{ STUDENT_COURSES : "записан"
-    COURSES  ||--o{ STUDENT_COURSES : "содержит"
+    INSTRUCTORS ||--o{ COURSES : "ведет"
+    STUDENTS ||--o| STUDENT_PROFILES : "имеет"
+    STUDENTS ||--o{ STUDENT_COURSES : "записан на"
+    COURSES  ||--o{ STUDENT_COURSES : "включает"
 
     INSTRUCTORS {
         bigint id PK
-        varchar full_name
+        varchar first_name
+        varchar last_name
+        varchar patronymic
         varchar email UK
     }
     COURSES {
@@ -21,11 +23,11 @@ erDiagram
         bigint id PK
         varchar first_name
         varchar last_name
+        varchar patronymic
         varchar email UK
     }
     STUDENT_PROFILES {
-        bigint id PK
-        bigint student_id FK, UK
+        bigint student_id PK, FK
         varchar phone
         varchar city
         text bio
