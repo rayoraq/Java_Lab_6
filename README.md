@@ -6,9 +6,9 @@
 
     INSTRUCTORS {
         bigint id PK
-        varchar first_name
         varchar last_name
-        varchar patronymic
+        varchar first_name
+        varchar middle_name "может быть NULL"
         varchar email UK
     }
     COURSES {
@@ -20,18 +20,16 @@
     }
     STUDENTS {
         bigint id PK
-        varchar first_name
         varchar last_name
-        varchar patronymic
+        varchar first_name
+        varchar middle_name "может быть NULL"
         varchar email UK
         bigint course_id FK "может быть NULL"
     }
     STUDENT_PROFILES {
-        bigint id PK
-        bigint student_id FK, UK
+        bigint student_id PK, FK
         varchar phone
         varchar city
         text bio
     }
-
 ```
